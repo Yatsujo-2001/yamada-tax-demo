@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山田太郎税理士事務所 | 新宿の頼れる税理士</title>
+<meta name="description" content="個人事業主・中小企業のための、節税と創業支援に強い税理士事務所。創業10年、200社以上の実績。新宿。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --black: #1d1d1f;
+    --gray-1: #f5f5f7;
+    --gray-2: #e8e8ed;
+    --gray-3: #6e6e73;
+    --gray-4: #424245;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --blue-light: rgba(0, 113, 227, 0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --border: rgba(0, 0, 0, 0.08);
+    --hero-bg: #000000;
+    --hero-alt: #161617;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--white);
+    color: var(--text-primary);
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    height: 48px;
+    background: rgba(22, 22, 23, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-inner {
+    width: 100%; max-width: 1080px;
+    padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    color: rgba(255,255,255,0.92);
+    font-size: 20px; font-weight: 300;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    padding: 0 11px;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: rgba(255,255,255,1); }
+  .nav-cta {
+    color: var(--blue) !important;
+    font-weight: 500 !important;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--hero-bg);
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,113,227,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,80,180,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s ease-out both;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s 0.1s ease-out both;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(90deg, #2998ff, #0071e3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 19px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s 0.2s ease-out both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 0.8s 0.3s ease-out both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center;
+    padding: 13px 28px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 980px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-hover); transform: scale(1.02); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 13px 28px;
+    color: var(--blue);
+    border-radius: 980px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    transition: opacity 0.2s;
+  }
+  .btn-secondary:hover { opacity: 0.8; }
+  .btn-secondary::after { content: ' ›'; font-size: 20px; line-height: 1; }
+  .hero-stats {
+    display: flex; gap: 60px; margin-top: 80px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 48px;
+    animation: fadeDown 0.8s 0.4s ease-out both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { overflow: hidden; }
+  .section-tag {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+  }
+  .section-heading {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.022em;
+    line-height: 1.07;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+  .section-sub {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+  }
+
+  /* ===== NEWS ===== */
+  .news { background: var(--gray-1); padding: 96px 24px; }
+  .news-inner { max-width: 900px; margin: 0 auto; }
+  .news-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+  .news-item {
+    display: grid;
+    grid-template-columns: 140px 120px 1fr 24px;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background 0.15s;
+    border-radius: 4px;
+    padding-left: 8px; padding-right: 8px;
+  }
+  .news-item:hover { background: rgba(0,0,0,0.03); }
+  .news-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .news-category {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    background: rgba(0,113,227,0.1);
+    color: var(--blue);
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .news-headline {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+  .news-arrow {
+    color: var(--blue);
+    font-size: 18px;
+    justify-self: end;
+  }
+  .news-more-wrap { text-align: center; margin-top: 40px; }
+  .link-more {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 400;
+    display: inline-flex; align-items: center; gap: 2px;
+    transition: opacity 0.2s;
+  }
+  .link-more::after { content: ' ›'; font-size: 20px; }
+  .link-more:hover { opacity: 0.7; }
+
+  /* ===== FEATURES (3つのお約束) ===== */
+  .features { background: var(--white); padding: 96px 24px; }
+  .features-grid {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--border);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .feature {
+    background: var(--white);
+    padding: 48px 36px;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: background 0.25s;
+  }
+  .feature:hover { background: var(--gray-1); }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .feature h3 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+  .feature p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--hero-bg); padding: 96px 24px; }
+  .services .section-heading { color: var(--white); }
+  .services .section-sub { color: rgba(255,255,255,0.55); }
+  .services-list {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .service-row {
+    display: grid;
+    grid-template-columns: 60px 200px 1fr 180px;
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    align-items: center;
+    transition: padding-left 0.25s;
+    cursor: default;
+  }
+  .service-row:hover { padding-left: 12px; }
+  .svc-idx {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 400;
+  }
+  .service-row h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .service-row p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .service-price {
+    text-align: right;
+  }
+  .price-label { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .price-num {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .price-unit { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  /* ===== PRICING ===== */
+  .pricing { background: var(--gray-1); padding: 96px 24px; }
+  .pricing-grid {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .plan {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 32px;
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .plan:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .plan.featured {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+  .plan-badge {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--blue);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .plan-name {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .plan.featured .plan-name { color: var(--white); }
+  .plan-target {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .plan.featured .plan-target { color: rgba(255,255,255,0.45); }
+  .plan-amount {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .plan.featured .plan-amount { color: var(--white); }
+  .plan-amount sup {
+    font-size: 22px;
+    font-weight: 400;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+  .plan-unit {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .plan.featured .plan-unit { color: rgba(255,255,255,0.45); }
+  .plan-features {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .plan.featured .plan-features { border-color: rgba(255,255,255,0.1); }
+  .plan-features li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .plan.featured .plan-features li { color: rgba(255,255,255,0.65); }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--blue);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+  .plan.featured .plan-features li::before { color: #2998ff; }
+  .plan-cta {
+    margin-top: 28px;
+    display: block;
+    text-align: center;
+    padding: 13px 20px;
+    border-radius: 980px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .plan-cta:hover { opacity: 0.88; transform: scale(1.02); }
+  .plan:not(.featured) .plan-cta {
+    background: var(--gray-1);
+    color: var(--blue);
+  }
+  .plan:not(.featured) .plan-cta:hover { background: var(--gray-2); }
+
+  /* ===== PROFILE ===== */
+  .profile { background: var(--white); padding: 96px 24px; }
+  .profile-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 340px 1fr; gap: 64px;
+    align-items: center;
+  }
+  .profile-card {
+    background: var(--gray-1);
+    border-radius: 24px;
+    aspect-ratio: 4/5;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .profile-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #e8f4ff 0%, #d1e8ff 50%, #c8e0f8 100%);
+  }
+  .profile-initials {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -60%);
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(0,113,227,0.15);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    z-index: 1;
+  }
+  .profile-card-name {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .profile-card-name h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .profile-card-name p {
+    font-size: 13px;
+    color: var(--blue);
+    margin-top: 4px;
+  }
+  .profile-content {}
+  .profile-content .section-tag { text-align: left; }
+  .profile-content .section-heading { text-align: left; font-size: 40px; }
+  .profile-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .profile-quote {
+    background: var(--gray-1);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 32px;
+  }
+  .profile-quote p {
+    font-size: 16px;
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .profile-quote p::before { content: '"'; color: var(--blue); }
+  .profile-quote p::after { content: '"'; color: var(--blue); }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--black); padding: 96px 24px; }
+  .contact-inner { max-width: 680px; margin: 0 auto; }
+  .contact .section-heading { color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.5); }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--blue);
+    background: rgba(0,113,227,0.08);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-submit {
+    margin-top: 8px;
+    padding: 16px 32px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 980px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    align-self: center;
+  }
+  .form-submit:hover { background: var(--blue-hover); transform: scale(1.02); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--gray-1); padding: 48px 24px 32px; }
+  .footer-top {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: 0;
+  }
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    text-decoration: none;
+    display: block;
+    font-weight: 300;
+  }
+  .footer-col a:hover { color: var(--blue); }
+  .footer-bottom {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* ===== CMS BADGE ===== */
+  .cms-badge {
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .cms-badge strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hero { padding: 80px 20px 60px; }
+    .hero h1 { font-size: 40px; }
+    .hero-sub { font-size: 17px; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; justify-content: center; }
+    .stat-num { font-size: 36px; }
+    .news-item { grid-template-columns: 1fr 100px; grid-template-rows: auto auto; gap: 8px; }
+    .news-date { grid-column: 1; }
+    .news-category { grid-column: 2; justify-self: end; }
+    .news-headline { grid-column: 1 / -1; }
+    .news-arrow { display: none; }
+    .features-grid { grid-template-columns: 1fr; gap: 1px; }
+    .service-row { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
+    .svc-idx { display: none; }
+    .service-price { text-align: left; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .profile-inner { grid-template-columns: 1fr; gap: 40px; }
+    .profile-card { max-height: 320px; aspect-ratio: unset; }
+    .profile-content .section-heading { font-size: 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 24px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .cms-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">山田太郎税理士事務所</a>
+    <ul class="nav-links">
+      <li><a href="#features">特徴</a></li>
+      <li><a href="#services">サービス</a></li>
+      <li><a href="#pricing">料金</a></li>
+      <li><a href="#news">コラム</a></li>
+      <li><a href="#profile">代表者</a></li>
+      <li><a href="#contact" class="nav-cta">無料相談</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Tax Accountant in Shinjuku, Tokyo</div>
+  <h1>創業<span class="accent">10年</span>。<br>新宿の頼れる税理士。</h1>
+  <p class="hero-sub">個人事業主・中小企業のための、節税と創業支援に強い税理士事務所。はじめての確定申告から法人化まで、レスポンス早く丁寧に対応します。</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">無料相談はこちら</a>
+    <a href="#services" class="btn-secondary">サービスを見る</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">200+</span>
+      <div class="stat-label">創業サポート実績</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">10</span>
+      <div class="stat-label">年の経験</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24h</span>
+      <div class="stat-label">以内レスポンス</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news fade-in" id="news">
+  <div class="news-inner">
+    <div class="section-tag">Latest</div>
+    <h2 class="section-heading">税のコラム・お知らせ</h2>
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <div class="news-date">2026.05.22</div>
+        <span class="news-category">税制改正</span>
+        <div class="news-headline">2026年度 インボイス制度、最新の少額特例を解説します</div>
+        <div class="news-arrow">›</div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">2026.05.15</div>
+        <span class="news-category">創業支援</span>
+        <div class="news-headline">個人事業主から法人化するベストタイミングの見極め方</div>
+        <div class="news-arrow">›</div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">2026.05.08</div>
+        <span class="news-category">お知らせ</span>
+        <div class="news-headline">ゴールデンウィーク期間中の営業について</div>
+        <div class="news-arrow">›</div>
+      </a>
+    </div>
+    <div class="news-more-wrap">
+      <a href="#" class="link-more">すべてのコラムを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features fade-in" id="features">
+  <div class="section-tag">Our Strength</div>
+  <h2 class="section-heading">3つのお約束</h2>
+  <p class="section-sub">税理士選びで本当に大切な3つのこと。当事務所がお客様にお約束していることです。</p>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>レスポンスは<br>24時間以内</h3>
+      <p>メールもチャットも、原則24時間以内にお返事します。「税理士に連絡したのに3日返事がない」というストレスはありません。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚀</div>
+      <h3>創業期に<br>強い</h3>
+      <p>開業10年で200社以上の創業をサポート。事業計画書の作成から融資相談まで伴走します。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💡</div>
+      <h3>明朗な<br>料金体系</h3>
+      <p>月額顧問は3万円から。プランは3つだけ。あとから追加請求はしません。安心してお任せください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services fade-in" id="services">
+  <div class="section-tag">Services</div>
+  <h2 class="section-heading">サービスのご案内</h2>
+  <p class="section-sub">事業ステージに合わせた3つのサービスをご用意しています。</p>
+  <div class="services-list">
+    <div class="service-row">
+      <div class="svc-idx">01</div>
+      <h3>顧問契約</h3>
+      <p>毎月の記帳代行、決算・確定申告、節税アドバイスをトータルでサポート。月次で経営をご一緒します。</p>
+      <div class="service-price">
+        <div class="price-label">月額</div>
+        <div class="price-num">¥30,000〜</div>
+        <div class="price-unit">税込 / 月</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="svc-idx">02</div>
+      <h3>創業支援</h3>
+      <p>開業届の提出から事業計画書の作成、資金調達のサポートまで。スタートダッシュを支援します。</p>
+      <div class="service-price">
+        <div class="price-label">一式</div>
+        <div class="price-num">¥100,000〜</div>
+        <div class="price-unit">税込</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="svc-idx">03</div>
+      <h3>スポット相談</h3>
+      <p>「ちょっとだけ聞きたい」に対応。確定申告だけのご依頼も歓迎です。1時間からご利用いただけます。</p>
+      <div class="service-price">
+        <div class="price-label">1時間</div>
+        <div class="price-num">¥10,000〜</div>
+        <div class="price-unit">税込</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing fade-in" id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-heading">月額顧問プラン</h2>
+  <p class="section-sub">事業規模に応じて3つのプランからお選びいただけます。途中変更も可能です。</p>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">ライト</div>
+      <div class="plan-target">フリーランス・個人向け</div>
+      <div class="plan-amount"><sup>¥</sup>30,000</div>
+      <div class="plan-unit">税込 / 月</div>
+      <ul class="plan-features">
+        <li>記帳代行（月50仕訳まで）</li>
+        <li>確定申告書類作成</li>
+        <li>年1回の節税アドバイス</li>
+        <li>メール・チャット相談</li>
+      </ul>
+      <a href="#contact" class="plan-cta">相談してみる</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">おすすめ</div>
+      <div class="plan-name">スタンダード</div>
+      <div class="plan-target">小規模法人・事業主向け</div>
+      <div class="plan-amount"><sup>¥</sup>50,000</div>
+      <div class="plan-unit">税込 / 月</div>
+      <ul class="plan-features">
+        <li>記帳代行（月150仕訳まで）</li>
+        <li>月次決算レポート</li>
+        <li>四半期ごとの節税相談</li>
+        <li>決算・法人税申告込み</li>
+        <li>無制限メール・チャット相談</li>
+      </ul>
+      <a href="#contact" class="plan-cta">相談してみる</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">プレミアム</div>
+      <div class="plan-target">成長企業向け</div>
+      <div class="plan-amount"><sup>¥</sup>80,000</div>
+      <div class="plan-unit">税込 / 月</div>
+      <ul class="plan-features">
+        <li>記帳代行（仕訳数無制限）</li>
+        <li>月次経営会議への参加</li>
+        <li>税務調査対応込み</li>
+        <li>資金繰り・銀行交渉サポート</li>
+        <li>電話・訪問相談対応</li>
+      </ul>
+      <a href="#contact" class="plan-cta">相談してみる</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile fade-in" id="profile">
+  <div class="profile-inner">
+    <div class="profile-card">
+      <div class="profile-initials">山田</div>
+      <div class="profile-card-name">
+        <h3>山田 太郎</h3>
+        <p>Representative Tax Accountant</p>
+      </div>
+    </div>
+    <div class="profile-content">
+      <div class="section-tag">Profile</div>
+      <h2 class="section-heading">代表税理士<br>山田 太郎</h2>
+      <p class="profile-text">大学卒業後、大手会計事務所で7年間勤務。2016年に山田太郎税理士事務所を開業。これまで個人事業主・法人合わせて200社以上を担当してきました。</p>
+      <p class="profile-text">趣味は休日のランニングと、地元の銭湯巡り。お客様とは数字の話だけでなく、事業のこと、暮らしのこと、何でもお話しできる関係を大切にしています。</p>
+      <div class="profile-quote">
+        <p>数字の話を、わかりやすく。事業の伴走者として、日々の経営をサポートします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact fade-in" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-heading">まずはお気軽に<br>ご相談ください。</h2>
+    <p class="section-sub">初回相談は無料。30分のオンライン面談で、ざっくばらんにお話を伺います。しつこい営業は一切いたしません。</p>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。（これはデモです）');">
+      <div class="form-group">
+        <label>お名前</label>
+        <input type="text" placeholder="例：田中 花子" required>
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="例：hanako@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>事業内容（任意）</label>
+        <input type="text" placeholder="例：フリーランスのデザイナー">
+      </div>
+      <div class="form-group">
+        <label>ご相談内容</label>
+        <textarea placeholder="ご相談内容を自由にお書きください。" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">送信する</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>事務所</h4>
+      <p>〒160-0023<br>東京都新宿区西新宿1-2-3<br>新宿ビル5F</p>
+    </div>
+    <div class="footer-col">
+      <h4>連絡先</h4>
+      <a href="tel:0312345678">TEL: 03-1234-5678</a>
+      <a href="mailto:info@yamada-tax.example">info@yamada-tax.example</a>
+      <p>平日 10:00 - 18:00</p>
+    </div>
+    <div class="footer-col">
+      <h4>営業時間</h4>
+      <p>月〜金 10:00 - 18:00<br>土日祝 休業<br>※ メール対応は随時</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright © 2026 Yamada Tax Accountant Office. All rights reserved.</span>
+    <span>Shinjuku, Tokyo</span>
+  </div>
+</footer>
+
+<!-- CMS BADGE -->
+<div class="cms-badge">
+  <strong>📝 STANDARD PLAN</strong>
+  上の「コラム・お知らせ」はmicroCMSの管理画面から自由に投稿・編集できます。
+</div>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
